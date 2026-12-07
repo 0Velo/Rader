@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>BITBACK Radar — 실시간 타점 신호</title>
+<meta name="description" content="OKX 실시간 시세로 VANTA 눌림목 6조건을 계산하는 비트백 타점 레이더." />
+<meta name="theme-color" content="#16212e" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="window" id="win">
+    <!-- macOS 창 프레임 -->
+    <div class="titlebar">
+      <div class="lights" aria-hidden="true"><i class="l r"></i><i class="l y"></i><i class="l g"></i></div>
+      <div class="wordmark">BITBACK RADAR</div>
+      <div class="win-status" id="winStatus">
+        <span class="dot" id="liveDot"></span><span id="winStatusText">연결 중</span>
+      </div>
+    </div>
+
+    <div class="body">
+      <!-- 1단 · 좌측 코인 레이더 -->
+      <aside class="panel">
+        <div class="searchbox">
+          <svg viewBox="0 0 20 20" class="ico"><path d="M9 3.2a5.8 5.8 0 1 0 3.62 10.33l3.03 3.03a.9.9 0 0 0 1.27-1.27l-3.03-3.03A5.8 5.8 0 0 0 9 3.2Zm0 1.6a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Z"/></svg>
+          <input id="search" type="search" placeholder="코인 검색" autocomplete="off" spellcheck="false" aria-label="코인 검색" />
+        </div>
+
+        <div class="chiprow" id="chips">
+          <button class="chip on" data-filter="all">전체 <b id="cAll">0</b></button>
+          <button class="chip" data-filter="soon">진입 임박 <b id="cSoon">0</b></button>
+          <button class="chip" data-filter="wait">눌림 대기 <b id="cWait">0</b></button>
+          <button class="chip" data-filter="watch">관망 <b id="cWatch">0</b></button>
+        </div>
+
+        <div class="listhead">
+          <div class="lh-left"><b id="scopeLabel">전체</b><span class="lh-dot">·</span><span id="scopeCount">총 0종</span></div>
+          <div class="sortbox">
+            <select id="sort" aria-label="정렬">
+              <option value="conf">신뢰도순</option>
+              <option value="chg">변동률순</option>
+              <option value="vol">거래대금순</option>
+            </select>
+            <svg viewBox="0 0 12 12" class="chev"><path d="M2.6 4.4 6 7.8l3.4-3.4"/></svg>
+          </div>
+        </div>
+
+        <div class="list" id="list" role="listbox" aria-label="코인 목록"></div>
+
+        <div class="panel-foot">
+          <span id="footFeed">OKX 실시간</span>
+          <span class="sep">·</span>
+          <span id="footTime">—</span>
+        </div>
+      </aside>
+
+      <!-- 3단 · 우측 차트 캔버스 -->
+      <main class="chartwrap">
+        <div class="chart-tools">
+          <div class="seg" id="tfSeg" role="tablist" aria-label="차트 주기">
+            <button class="segbtn on" data-tf="15m" role="tab" aria-selected="true">15분봉</button>
+            <button class="segbtn" data-tf="1H" role="tab" aria-selected="false">1시간봉</button>
+          </div>
+          <button class="refbtn" id="rescan" aria-label="다시 스캔" title="다시 스캔">
+            <svg viewBox="0 0 20 20"><path d="M16.2 9.1a6.3 6.3 0 1 0-.6 4.3M16.2 4.2v5.2h-5.2" /></svg>
+          </button>
+        </div>
+        <canvas id="chart" aria-label="코인 차트"></canvas>
+        <div class="chart-empty" id="chartEmpty">코인을 선택하세요</div>
+      </main>
+
+      <!-- 2단 · 중앙 플로팅 상세 카드 -->
+      <section class="detail" id="detail" aria-label="상세 정보">
+        <div class="detail-head">
+          <h2>상세 정보</h2>
+          <button class="close" id="detailClose" aria-label="닫기">
+            <svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg>
+          </button>
+        </div>
+        <div class="detail-scroll" id="detailBody"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="backdrop"></div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
